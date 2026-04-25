@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Solución Ecuación Diferencial</title>
+
+    <!-- MathJax -->
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+    </script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+            line-height: 1.6;
+        }
+        h1, h2 {
+            color: #333;
+        }
+        .box {
+            background: #f4f4f4;
+            padding: 15px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>Solución General - Sistema Masa-Resorte-Amortiguador</h1>
+
+<h2>1. Ecuación del sistema</h2>
+<div class="box">
+$$
+\frac{1}{2}x'' + 3x' + 17x = 15\sin(2t)
+$$
+
+Multiplicando por 2:
+
+$$
+x'' + 6x' + 34x = 30\sin(2t)
+$$
+</div>
+
+<h2>2. Solución homogénea</h2>
+<div class="box">
+Ecuación característica:
+
+$$
+r^2 + 6r + 34 = 0
+$$
+
+Solución:
+
+$$
+r = -3 \pm 5i
+$$
+
+Entonces:
+
+$$
+x_h(t) = e^{-3t}(C_1 \cos(5t) + C_2 \sin(5t))
+$$
+</div>
+
+<h2>3. Solución particular</h2>
+<div class="box">
+Se propone:
+
+$$
+x_p = A\sin(2t) + B\cos(2t)
+$$
+
+Sistema de ecuaciones:
+
+$$
+\begin{cases}
+30A - 12B = 30 \\
+12A + 30B = 0
+\end{cases}
+$$
+
+Solución:
+
+$$
+A = \frac{25}{29}, \quad B = -\frac{10}{29}
+$$
+
+Entonces:
+
+$$
+x_p(t) = \frac{25}{29}\sin(2t) - \frac{10}{29}\cos(2t)
+$$
+</div>
+
+<h2>4. Solución general</h2>
+<div class="box">
+$$
+x(t) = e^{-3t}(C_1 \cos(5t) + C_2 \sin(5t)) + \frac{25}{29}\sin(2t) - \frac{10}{29}\cos(2t)
+$$
+</div>
+
+<h2>5. Interpretación</h2>
+<div class="box">
+<ul>
+    <li>El término exponencial representa el movimiento transitorio.</li>
+    <li>El sistema es amortiguado (factor \( e^{-3t} \)).</li>
+    <li>La solución particular representa el estado estable.</li>
+    <li>Cuando \( t \to \infty \), solo queda la parte periódica.</li>
+</ul>
+</div>
+
+</body>
+</html>

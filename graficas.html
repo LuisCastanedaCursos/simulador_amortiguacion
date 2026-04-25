@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Simulación Masa-Resorte-Amortiguador</title>
+
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+body {
+    font-family: Arial;
+    margin: 30px;
+    background: #f5f5f5;
+}
+.container {
+    max-width: 900px;
+    margin: auto;
+}
+.box {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+label {
+    display: block;
+    margin-top: 10px;
+}
+input {
+    width: 100%;
+}
+button {
+    margin-top: 15px;
+    padding: 10px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Simulación Masa-Resorte-Amortiguador</h1>
+
+<div class="box">
+<h3>Parámetros</h3>
+
+<label>m (masa)</label>
+<input type="number" id="m" value="0.5" step="0.1">
+
+<label>c (amortiguamiento)</label>
+<input type="number" id="c" value="3" step="0.1">
+
+<label>k (resorte)</label>
+<input type="number" id="k" value="17" step="0.1">
+
+<label>Amplitud fuerza</label>
+<input type="number" id="F" value="15">
+
+<label>Frecuencia fuerza</label>
+<input type="number" id="w" value="2">
+
+<button onclick="graficar()">Graficar</button>
+</div>
+
+<div class="box">
+<canvas id="grafica"></canvas>
+</div>
+
+</div>
+
+<script>
+let chart;
+
+function resolverSistema(m, c, k, F, w) {
+    let t = [];
+    let x = [];
+
+    let dt = 0.01;
+    let tiempo = 10;
+
+    // Condiciones iniciales
+    let pos = 0;
+    let vel = 0;
+
+    for (let i = 0; i < tiempo; i += dt) {
+
+        let fuerza = F * Math.sin(w * i);
+
+        // Ecuación: m x'' = F - c x' - kx
+        let acc = (fuerza - c*vel - k*pos) / m;
+
+        // Método de Euler
+        vel += acc * dt;
+        pos += vel * dt;
+
+        t.push(i);
+        x.push(pos);
+    }
+
+    return {t, x};
+}
+
+function graficar() {
+
+    let m = parseFloat(document.getElementById("m").value);
+    let c = parseFloat(document.getElementById("c").value);
+    let k = parseFloat(document.getElementById("k").value);
+    let F = parseFloat(document.getElementById("F").value);
+    let w = parseFloat(document.getElementById("w").value);
+
+    let data = resolverSistema(m, c, k, F, w);
+
+    if (chart) chart.destroy();
+
+    chart = new Chart(document.getElementById("grafica"), {
+        type: 'line',
+        data: {
+            labels: data.t,
+            datasets: [{
+                label: 'x(t)',
+                data: data.x,
+                fill: false,
+                tension: 0.1
+            }]
+        },
+        options: {
+            scales: {
+                x: { title: { display: true, text: 'Tiempo' }},
+                y: { title: { display: true, text: 'Posición' }}
+            }
+        }
+    });
+}
+
+// Graficar al iniciar
+graficar();
+
+</script>
+
+</body>
+</html>
